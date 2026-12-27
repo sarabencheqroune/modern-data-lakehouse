@@ -1,0 +1,117 @@
+version: 2
+
+models:
+
+  - name: dim_date
+    description: "Calendrier : une ligne par jour."
+    columns:
+      - name: date_id
+        data_tests: [unique, not_null]
+
+  - name: dim_client
+    description: "Dimension client."
+    columns:
+      - name: customer_id
+        data_tests: [unique, not_null]
+
+  - name: dim_vendeur
+    description: "Dimension vendeur."
+    columns:
+      - name: seller_id
+        data_tests: [unique, not_null]
+
+  - name: dim_produit
+    description: "Dimension produit."
+    columns:
+      - name: product_id
+        data_tests: [unique, not_null]
+      - name: categorie
+        data_tests: [not_null]
+
+  - name: fait_ventes
+    description: "Une ligne par article d'une commande."
+    columns:
+      - name: order_id
+        data_tests: [not_null]
+
+      - name: date_achat_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_id
+
+      - name: customer_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_client')
+                field: customer_id
+
+      - name: product_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_produit')
+                field: product_id
+
+      - name: seller_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_vendeur')
+                field: seller_id
+
+  - name: fait_avis
+    description: "Une ligne par avis d'une commande."
+    columns:
+      - name: review_id
+        data_tests: [not_null]
+
+      - name: note
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [1, 2, 3, 4, 5]
+                quote: false
+
+      - name: date_avis_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_id
+
+      - name: customer_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_client')
+                field: customer_id
+
+  - name: fait_livraisons
+    description: "Une ligne par colis."
+    columns:
+      - name: order_id
+        data_tests: [not_null]
+
+      - name: colis_id
+        data_tests: [unique, not_null]
+
+      - name: transporteur
+        data_tests:
+          - accepted_values:
+              arguments:
+                values:
+                  - Correios
+                  - Jadlog
+                  - Total Express
+                  - Loggi
+
+      - name: customer_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_client')
+                field: customer_id

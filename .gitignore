@@ -1,0 +1,43 @@
+# Sensitive configuration
+.env
+.env.*
+*.pem
+*.key
+credentials.json
+profiles.yml
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# dbt
+target/
+logs/
+dbt_packages/
+
+# Spark
+spark-warehouse/
+metastore_db/
+derby.log
+
+# Machine learning artifacts
+*.joblib
+*.pkl
+mlruns/
+
+# Generated data
+*.csv
+*.parquet
+*.tar.gz
+
+# Operating system
+.DS_Store
+
+# Temporary files
+*.log
+checkpoint_backup/
